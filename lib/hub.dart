@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'client_video_explore.dart';
 import 'common.dart';
 import 'explore.dart';
 import 'gen_sim.dart';
@@ -117,7 +118,7 @@ class _HubScreenState extends State<HubScreen> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 stepTile(context, 1, 'LEARN', sel >= 4 && sel != 5 ? 'Flip the picture cards' : 'Flip the term cards', Icons.style_rounded, const Color(0xFFFFA000), 'learn', true, () => gen ? GenLearnScreen(session: sel) : LearnScreen(session: sel)),
                 const SizedBox(width: 16),
-                stepTile(context, 2, 'EXPLORE', 'Watch the video', Icons.ondemand_video_rounded, cBlue, 'explore', Store.isDone('learn', sel), () => gen ? GenExploreScreen(session: sel) : ExploreScreen(session: sel)),
+                stepTile(context, 2, 'EXPLORE', 'Watch the video', Icons.ondemand_video_rounded, cBlue, 'explore', Store.isDone('learn', sel), () => gen ? ClientVideoExploreScreen(session: sel) : ExploreScreen(session: sel)),
                 const SizedBox(width: 16),
                 stepTile(context, 3, 'SIMULATE', gen ? spec!.simSub : (s2 ? 'Build the Mitochondrion' : 'Feed the Cell'), Icons.science_rounded, const Color(0xFF9B59B6), 'sim', Store.isDone('explore', sel), () => gen ? GenSimScreen(session: sel) : (s2 ? const S2SimulateScreen() : const SimulateScreen())),
                 const SizedBox(width: 16),

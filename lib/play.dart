@@ -176,40 +176,40 @@ class _PlayStartScreenState extends State<PlayStartScreen> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) => Stage(
-        child: Stack(children: [
-          const Positioned(top: 12, right: 16, child: HomeButton()),
-          Center(
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              const BioWordmark(size: 74),
-              const SizedBox(height: 10),
-              const Text('3 rounds. Earn coins. Spend them at My Cafe!', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Color(0xFFB3E5FC))),
-              const SizedBox(height: 30),
-              AnimatedBuilder(
-                animation: pulse,
-                builder: (_, child) => Transform.scale(scale: 1 + pulse.value * 0.06, child: child),
-                child: Pressable(
-                  onTap: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const PlayLoadingScreen())),
-                  child: Container(
-                    width: 300,
-                    height: 100,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(50),
-                      gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFFB74D), Color(0xFFFF6D00)]),
-                      border: Border.all(color: Colors.white, width: 4),
-                      boxShadow: [BoxShadow(color: cOrange.withValues(alpha: 0.8), blurRadius: 30, spreadRadius: 2)],
-                    ),
-                    child: const Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.play_arrow_rounded, size: 60),
-                      Text('PLAY', style: TextStyle(fontSize: 52, fontWeight: FontWeight.w900, letterSpacing: 3)),
-                    ]),
-                  ),
+    child: Stack(children: [
+      const Positioned(top: 12, right: 16, child: HomeButton()),
+      Center(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const BioWordmark(size: 74),
+          const SizedBox(height: 10),
+          const Text('3 rounds. Earn coins. Spend them at My Cafe!', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Color(0xFFB3E5FC))),
+          const SizedBox(height: 30),
+          AnimatedBuilder(
+            animation: pulse,
+            builder: (_, child) => Transform.scale(scale: 1 + pulse.value * 0.06, child: child),
+            child: Pressable(
+              onTap: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const PlayLoadingScreen())),
+              child: Container(
+                width: 300,
+                height: 100,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(50),
+                  gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFFB74D), Color(0xFFFF6D00)]),
+                  border: Border.all(color: Colors.white, width: 4),
+                  boxShadow: [BoxShadow(color: cOrange.withValues(alpha: 0.8), blurRadius: 30, spreadRadius: 2)],
                 ),
+                child: const Row(mainAxisSize: MainAxisSize.min, children: [
+                  Icon(Icons.play_arrow_rounded, size: 60),
+                  Text('PLAY', style: TextStyle(fontSize: 52, fontWeight: FontWeight.w900, letterSpacing: 3)),
+                ]),
               ),
-            ]),
+            ),
           ),
         ]),
-      );
+      ),
+    ]),
+  );
 }
 
 // =====================================================================
@@ -242,50 +242,50 @@ class _PlayLoadingScreenState extends State<PlayLoadingScreen> with SingleTicker
 
   @override
   Widget build(BuildContext context) => Stage(
-        child: Center(
-          child: AnimatedBuilder(
-            animation: c,
-            builder: (_, __) => Column(mainAxisSize: MainAxisSize.min, children: [
-              if (isGeneric(Store.cur))
-                loadArt(specFor(Store.cur)!.loadKind, c.value)
-              else if (Store.cur == 2)
-                SizedBox(width: 340, height: 206, child: FittedBox(child: MitoArt(width: 340, glow: true)))
-              else
-              Container(
-                width: 190,
-                height: 190,
-                decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.cyanAccent, width: 5), boxShadow: [BoxShadow(color: cGreen.withValues(alpha: 0.5), blurRadius: 24)]),
-                child: ClipOval(
-                  child: Stack(fit: StackFit.expand, children: [
-                    Container(color: const Color(0xFF0B2E5E)),
-                    Align(
-                      alignment: Alignment.bottomCenter,
-                      child: FractionallySizedBox(
-                        heightFactor: c.value,
-                        widthFactor: 1,
-                        child: Container(decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFB2FF59), Color(0xFF2ECC71)]))),
-                      ),
+    child: Center(
+      child: AnimatedBuilder(
+        animation: c,
+        builder: (_, __) => Column(mainAxisSize: MainAxisSize.min, children: [
+          if (isGeneric(Store.cur))
+            loadArt(specFor(Store.cur)!.loadKind, c.value)
+          else if (Store.cur == 2)
+            SizedBox(width: 340, height: 206, child: FittedBox(child: MitoArt(width: 340, glow: true)))
+          else
+            Container(
+              width: 190,
+              height: 190,
+              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.cyanAccent, width: 5), boxShadow: [BoxShadow(color: cGreen.withValues(alpha: 0.5), blurRadius: 24)]),
+              child: ClipOval(
+                child: Stack(fit: StackFit.expand, children: [
+                  Container(color: const Color(0xFF0B2E5E)),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: FractionallySizedBox(
+                      heightFactor: c.value,
+                      widthFactor: 1,
+                      child: Container(decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFB2FF59), Color(0xFF2ECC71)]))),
                     ),
-                    const Center(child: Icon(Icons.bolt, size: 100, color: Colors.white)),
-                  ]),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text('Loading... ${(c.value * 100).round()}%', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
-              const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
-                decoration: panelDeco(border: cGreen, r: 20),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.lightbulb_rounded, color: Color(0xFFFFD54F)),
-                  const SizedBox(width: 8),
-                  Flexible(child: Text(isGeneric(Store.cur) ? specFor(Store.cur)!.loadTip : (Store.cur == 2 ? 'Tip: Cristae are folds of the inner membrane.' : 'Tip: Cells make ATP using glucose and oxygen!'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
+                  ),
+                  const Center(child: Icon(Icons.bolt, size: 100, color: Colors.white)),
                 ]),
               ),
+            ),
+          const SizedBox(height: 16),
+          Text('Loading... ${(c.value * 100).round()}%', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 14),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+            decoration: panelDeco(border: cGreen, r: 20),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.lightbulb_rounded, color: Color(0xFFFFD54F)),
+              const SizedBox(width: 8),
+              Flexible(child: Text(isGeneric(Store.cur) ? specFor(Store.cur)!.loadTip : (Store.cur == 2 ? 'Tip: Cristae are folds of the inner membrane.' : 'Tip: Cells make ATP using glucose and oxygen!'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700))),
             ]),
           ),
-        ),
-      );
+        ]),
+      ),
+    ),
+  );
 }
 
 // =====================================================================
@@ -317,7 +317,7 @@ class _HeroSelectScreenState extends State<HeroSelectScreen> {
           boxShadow: [BoxShadow(color: h.color.withValues(alpha: on ? 0.9 : 0.35), blurRadius: on ? 26 : 10)],
         ),
         child: Column(children: [
-          HeroAvatar(hero: i, size: 137, fullBody: true),
+          HeroAvatar(hero: i, size: 120, fullBody: true),
           const SizedBox(height: 8),
           FittedBox(fit: BoxFit.scaleDown, child: Text(h.name, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
           const SizedBox(height: 8),
@@ -327,7 +327,13 @@ class _HeroSelectScreenState extends State<HeroSelectScreen> {
             child: Text(h.skill, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: Color(0xFF10213A))),
           ),
           const SizedBox(height: 8),
-          Text(h.desc, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, height: 1.3)),
+          Text(
+            h.desc,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 13, height: 1.2),
+          ),
           const Spacer(),
           Icon(on ? Icons.check_circle_rounded : Icons.radio_button_unchecked, color: on ? cGreen : Colors.white54, size: 28),
         ]),
@@ -337,32 +343,32 @@ class _HeroSelectScreenState extends State<HeroSelectScreen> {
 
   @override
   Widget build(BuildContext context) => Stage(
-        child: Column(children: [
-          const TopBar(title: 'Choose Your Hero'),
-          const SizedBox(height: 14),
-          const Text('Each hero has one special skill for the game.', style: TextStyle(fontSize: 17, color: Colors.white70)),
-          const SizedBox(height: 12),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            for (var i = 0; i < heroes.length; i++) ...[card(i), if (i < heroes.length - 1) const SizedBox(width: 14)],
-          ]),
-          const Spacer(),
-          GlowButton(
-            label: 'Start',
-            icon: Icons.play_arrow_rounded,
-            width: 280,
-            height: 58,
-            font: 24,
-            color: cOrange,
-            onTap: pick == null
-                ? null
-                : () {
-                    Store.setHero(pick!);
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => isGeneric(Store.cur) ? gRoundScreen(Store.cur, 1, MatchState(pick!)) : (Store.cur == 2 ? MatchRoundScreen(match: MatchState(pick!)) : Round1Screen(match: MatchState(pick!)))));
-                  },
-          ),
-          const SizedBox(height: 18),
-        ]),
-      );
+    child: Column(children: [
+      const TopBar(title: 'Choose Your Hero'),
+      const SizedBox(height: 14),
+      const Text('Each hero has one special skill for the game.', style: TextStyle(fontSize: 17, color: Colors.white70)),
+      const SizedBox(height: 12),
+      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        for (var i = 0; i < heroes.length; i++) ...[card(i), if (i < heroes.length - 1) const SizedBox(width: 14)],
+      ]),
+      const Spacer(),
+      GlowButton(
+        label: 'Start',
+        icon: Icons.play_arrow_rounded,
+        width: 280,
+        height: 58,
+        font: 24,
+        color: cOrange,
+        onTap: pick == null
+            ? null
+            : () {
+          Store.setHero(pick!);
+          Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => isGeneric(Store.cur) ? gRoundScreen(Store.cur, 1, MatchState(pick!)) : (Store.cur == 2 ? MatchRoundScreen(match: MatchState(pick!)) : Round1Screen(match: MatchState(pick!)))));
+        },
+      ),
+      const SizedBox(height: 18),
+    ]),
+  );
 }
 
 // =====================================================================
@@ -510,12 +516,12 @@ mixin RoundBase<T extends StatefulWidget> on State<T> {
   }
 
   Widget _overlay(Widget content) => Positioned.fill(
-        child: Container(
-          color: Colors.black54,
-          alignment: Alignment.center,
-          child: Container(width: 520, padding: const EdgeInsets.all(24), decoration: panelDeco(border: cGreen), child: content),
-        ),
-      );
+    child: Container(
+      color: Colors.black54,
+      alignment: Alignment.center,
+      child: Container(width: 520, padding: const EdgeInsets.all(24), decoration: panelDeco(border: cGreen), child: content),
+    ),
+  );
 
   Widget shell(Widget body) {
     final h = heroes[match.hero];
@@ -647,15 +653,15 @@ class _Round1State extends State<Round1Screen> with RoundBase<Round1Screen> {
   }
 
   Widget letter(String ch, {double opacity = 1}) => Opacity(
-        opacity: opacity,
-        child: Container(
-          width: 34,
-          height: 42,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(6), gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFFB74D), Color(0xFFF57C00)]), border: Border.all(color: Colors.white70)),
-          child: Text(ch, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Colors.white)),
-        ),
-      );
+    opacity: opacity,
+    child: Container(
+      width: 34,
+      height: 42,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(6), gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFFFB74D), Color(0xFFF57C00)]), border: Border.all(color: Colors.white70)),
+      child: Text(ch, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: Colors.white)),
+    ),
+  );
 
   Widget tile(int w, int t) {
     final used = solved[w] || placed[w].contains(t);
@@ -670,26 +676,26 @@ class _Round1State extends State<Round1Screen> with RoundBase<Round1Screen> {
   }
 
   Widget box(int w, int p) => DragTarget<int>(
-        onWillAcceptWithDetails: (d) => !locked && !solved[w] && d.data ~/ 100 == w && placed[w][p] == null && !placed[w].contains(d.data % 100),
-        onAcceptWithDetails: (d) => putTile(w, p, d.data % 100),
-        builder: (_, cand, __) {
-          final ti = placed[w][p];
-          return GestureDetector(
-            onTap: ti == null ? null : () => clearBox(w, p),
-            child: Container(
-              width: 34,
-              height: 42,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: solved[w] ? cGreen.withValues(alpha: 0.5) : Colors.white.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: cand.isNotEmpty ? Colors.yellowAccent : (solved[w] ? cGreen : Colors.white54), width: 2),
-              ),
-              child: ti == null ? null : Text(words[w].scrambled[ti], style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
-            ),
-          );
-        },
+    onWillAcceptWithDetails: (d) => !locked && !solved[w] && d.data ~/ 100 == w && placed[w][p] == null && !placed[w].contains(d.data % 100),
+    onAcceptWithDetails: (d) => putTile(w, p, d.data % 100),
+    builder: (_, cand, __) {
+      final ti = placed[w][p];
+      return GestureDetector(
+        onTap: ti == null ? null : () => clearBox(w, p),
+        child: Container(
+          width: 34,
+          height: 42,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: solved[w] ? cGreen.withValues(alpha: 0.5) : Colors.white.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: cand.isNotEmpty ? Colors.yellowAccent : (solved[w] ? cGreen : Colors.white54), width: 2),
+          ),
+          child: ti == null ? null : Text(words[w].scrambled[ti], style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+        ),
       );
+    },
+  );
 
   Widget wordCard(int w) {
     final s = words[w];
@@ -729,10 +735,10 @@ class _Round1State extends State<Round1Screen> with RoundBase<Round1Screen> {
       const SizedBox(height: 12),
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         GlowButton(label: 'Check Answer', width: 220, height: 48,
-          onTap: !locked && !solved[current] && !placed[current].contains(null) ? () => _check(current) : null),
+            onTap: !locked && !solved[current] && !placed[current].contains(null) ? () => _check(current) : null),
         const SizedBox(width: 16),
         GlowButton(label: current == words.length - 1 ? 'Finish Round' : 'Next', width: 220, height: 48,
-          onTap: !locked && solved[current] ? () {if (current == words.length - 1) {finishRound();} else {setState(() => current++);}} : null),
+            onTap: !locked && solved[current] ? () {if (current == words.length - 1) {finishRound();} else {setState(() => current++);}} : null),
       ]),
       const SizedBox(height: 8),
       const Text('Tap letters in order or drag them into the boxes. Tap a filled box to remove its letter.', style: TextStyle(fontSize: 14, color: Colors.white70)),
@@ -1107,8 +1113,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
     super.initState();
     Store.addCoins(widget.match.coins);
     Store.recordScore(session,
-      widget.match.correct.fold<int>(0, (a, b) => a + b),
-      widget.totals.fold<int>(0, (a, b) => a + b));
+        widget.match.correct.fold<int>(0, (a, b) => a + b),
+        widget.totals.fold<int>(0, (a, b) => a + b));
     Store.mark('play');
   }
 
@@ -1116,45 +1122,94 @@ class _ResultsScreenState extends State<ResultsScreen> {
   int get of => widget.totals.fold<int>(0, (a, b) => a + b);
   bool get mvp => of > 0 && got * 4 >= of * 3;
 
+  // Bright, encouraging award design for both MVP and GOOD TRY.
+  // Only the visual style changes; scores and badges remain unchanged.
   Widget trophy() => SizedBox(
-        height: 190,
-        child: Stack(alignment: Alignment.center, children: [
-          Container(
-            width: 190,
-            height: 190,
-            decoration: BoxDecoration(shape: BoxShape.circle, gradient: RadialGradient(colors: [const Color(0xFFFFC107).withValues(alpha: mvp ? 0.55 : 0.25), const Color(0x00FFC107)])),
-          ),
-          Icon(Icons.emoji_events_rounded, size: 150, color: mvp ? const Color(0xFFFFC107) : const Color(0xFF90A4AE), shadows: [Shadow(color: mvp ? const Color(0xFFFFA000) : Colors.black54, blurRadius: 26)]),
-          Positioned(
-            bottom: 8,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 4),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                gradient: LinearGradient(colors: mvp ? const [Color(0xFFD32F2F), Color(0xFF8E1F1F)] : const [Color(0xFF455A64), Color(0xFF263238)]),
-                border: Border.all(color: mvp ? const Color(0xFFFFD54F) : Colors.white38, width: 2),
-              ),
-              child: Text(mvp ? 'MVP' : 'GOOD TRY', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: 2)),
+    height: 190,
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Container(
+          width: 190,
+          height: 190,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(
+              colors: [
+                const Color(0xFFFFD54F).withValues(alpha: 0.50),
+                const Color(0xFFFF9800).withValues(alpha: 0.15),
+                Colors.transparent,
+              ],
+              stops: const [0.0, 0.55, 1.0],
             ),
           ),
-        ]),
-      );
+        ),
+        const Icon(
+          Icons.emoji_events_rounded,
+          size: 145,
+          color: Color(0xFFFFC107),
+          shadows: [
+            Shadow(color: Color(0xFFFF9800), blurRadius: 26),
+            Shadow(color: Color(0xFFFFE082), blurRadius: 12),
+          ],
+        ),
+        Positioned(
+          bottom: 8,
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24,
+              vertical: 7,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              gradient: LinearGradient(
+                colors: mvp
+                    ? const [Color(0xFFFFD54F), Color(0xFFFF9800)]
+                    : const [Color(0xFFFFB74D), Color(0xFFFF7043)],
+              ),
+              border: Border.all(
+                color: const Color(0xFFFFF3C4),
+                width: 2,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFFFF9800).withValues(alpha: 0.45),
+                  blurRadius: 14,
+                  spreadRadius: 1,
+                ),
+              ],
+            ),
+            child: Text(
+              mvp ? 'MVP' : 'GOOD TRY',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.5,
+                color: Color(0xFF18233D),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 
   Widget rewardRow(Widget lead, String text, {bool on = true, String? tail}) => Opacity(
-        opacity: on ? 1 : 0.45,
-        child: Container(
-          height: 52,
-          margin: const EdgeInsets.only(bottom: 8),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: BoxDecoration(color: const Color(0xFF0A2147), borderRadius: BorderRadius.circular(14), border: Border.all(color: cBlue.withValues(alpha: 0.6), width: 1.5)),
-          child: Row(children: [
-            lead,
-            const SizedBox(width: 12),
-            Expanded(child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
-            if (tail != null) Text(tail, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white70)),
-          ]),
-        ),
-      );
+    opacity: on ? 1 : 0.45,
+    child: Container(
+      height: 52,
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(color: const Color(0xFF0A2147), borderRadius: BorderRadius.circular(14), border: Border.all(color: cBlue.withValues(alpha: 0.6), width: 1.5)),
+      child: Row(children: [
+        lead,
+        const SizedBox(width: 12),
+        Expanded(child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
+        if (tail != null) Text(tail, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white70)),
+      ]),
+    ),
+  );
 
   Widget circleIcon(IconData ic, Color a, Color b) => Container(width: 34, height: 34, decoration: BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [a, b])), child: Icon(ic, size: 20, color: Colors.white));
 

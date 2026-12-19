@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'client_video_explore.dart';
 import 'package:flutter/services.dart';
 import 'art.dart';
 import 'common.dart';
@@ -418,7 +419,7 @@ class _GenLearnState extends State<GenLearnScreen> with SingleTickerProviderStat
           onTap: () {
             Voice.stop();
             Store.mark('learn');
-            Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => GenExploreScreen(session: widget.session)));
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => ClientVideoExploreScreen(session: widget.session)));
           },
         ),
         const SizedBox(height: 12),
